@@ -1,0 +1,24 @@
+# conda env create -f environment.yml   (run in the repository root)
+# Tested with Python 3.12.12, ashlar 1.19.0, numpy 2.4.1, scipy 1.16.3, scikit-image 0.26.0,
+# networkx 3.6.1, pandas 2.3.3, tifffile 2024.12.12.
+name: jointstitch
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=2
+  - scipy
+  - scikit-image
+  - networkx
+  - pandas
+  - tifffile
+  - imagecodecs
+  - zarr<3
+  - pyjnius
+  - openjdk  # ashlar imports pyjnius, which starts a JVM; activating the env sets JAVA_HOME
+  - blessed
+  - matplotlib
+  - pip
+  - pip:
+      - ashlar==1.19.0
+      - -e .
